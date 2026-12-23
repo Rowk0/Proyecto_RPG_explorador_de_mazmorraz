@@ -20,10 +20,9 @@ typedef graph_map *map;/** puntero a la estructura graph_map */
 //FUNCIONES DEL MAPA
 //====================
 map create_map(int n);
-map add_edges();
+map add_edges(map m, int from, int to);
 void add_hab();
 void remove_hab();
-void add_edge();
 void remove_edge();
 int is_hab_empty();
 void map_bfs();
