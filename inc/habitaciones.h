@@ -9,10 +9,6 @@ typedef struct
     char *tipo;
     char *enemigo;
     char oculta;
-} habitacion_;
-
-// habitacion_ crear_habitacion();
-
-// void info_habitacion();
+} habitacion;
 
 #endif
