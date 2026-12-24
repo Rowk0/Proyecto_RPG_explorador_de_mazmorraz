@@ -27,6 +27,6 @@ void remove_edge();
 int is_hab_empty();
 void map_bfs();
 void map_dfs();
-void print_map();
+void print_map(map m);
 
 #endif
