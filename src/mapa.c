@@ -10,7 +10,7 @@ map create_map(int n)
 {
     if (n <= 0) return NULL;
 
-    map new_map = malloc(sizeof(graph_map));
+    map new_map = malloc(sizeof(struct graph_map));
     if (new_map == NULL) return NULL;
 
     new_map->n = n;
@@ -26,6 +26,8 @@ map create_map(int n)
 
 /**
  * @brief Añade las aristas desde from a to en el grafo mapa
+ * 
+ * Solo referenciando a los ids
  * 
  * @param m mapa al que actualizar
  * @param from vertice donde comienza la arista
@@ -45,7 +47,7 @@ map add_edges(map m, int from, int to)
 /**
  * @brief Imprime el matriz de adyacencia del mapa
  * 
- * @param m 
+ * @param m mapa al que imprimir
  */
 void print_map(map m)
 {
@@ -54,6 +56,7 @@ void print_map(map m)
     printf("\nMATRIZ DE ADYACENCIA DEL MAPA\n");
     printf("   ");
 
+    //pimera fila
     for (int k = 0; k < m->n; k++)
     {
         printf("|%d", k);
@@ -71,4 +74,41 @@ void print_map(map m)
         }
         printf("\n");
     }
+}
+
+/**
+ * @brief Convertidor de ids a indices de la matriz del mapa
+ * 
+ * @param m mapa
+ * @param hab arreglo de habitaciones
+ * @param index indice del id que se quiere conocer
+ * @return int devuelve el id
+ */
+int index_to_id(map m, habitacion hab[], int index)
+{
+    return hab[index].id;
+}
+
+/**
+ * @brief Se desconecta las conexiones pertenecientes al nodo del indice
+ * 
+ * @param m mapa al que actualizar
+ * @param index indice del nodo al que borrar
+ * @return map devuelve el mapa actualizado
+ */
+map remove_hab(map m, int index)
+{
+    if (m == NULL || index < 0 || index >= m->n) 
+    {
+        printf("\nError: funcion remove_hab\n");
+        return m;
+    }
+
+    for (int i = 0; i < m->n; i++)
+    {
+        m->matrix[index][i] = -1;
+        m->matrix[i][index] = -1;
+    }
+
+    return m;
 }
