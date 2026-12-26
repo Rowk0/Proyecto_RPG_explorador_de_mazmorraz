@@ -23,7 +23,7 @@ typedef struct graph_map *map;/** puntero a la estructura graph_map */
 map create_map(int n);
 map add_edges(map m, habitacion hab[], int from, int to);
 map remove_hab(map m, habitacion hab[], int id);
-map conecct_neighbours();
+map add_hab(map m, int add);
 void map_bfs();
 void map_dfs();
 void print_map(map m, habitacion hab[]);

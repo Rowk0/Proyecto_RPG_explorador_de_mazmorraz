@@ -100,6 +100,55 @@ int index_to_id(habitacion hab[], int index)
 }
 
 /**
+ * @brief Se añade una habitacion al matriz de adyacencia
+ * 
+ * Se crea una matriz auxiliar con el tamaño nuevo de habitaciones/nodos, traspasando 
+ * los nodos de la matriz de tamaño anterior y liberandola, para que finalmente el mapa
+ * sea el mismo pero con tamaño diferente.
+ * 
+ * @param m mapa a actualizar
+ * @param add cantidad de nodos a añadir
+ * @return map devuelve el mapa actualizado
+ */
+map add_hab(map m, int add)
+{
+
+    if (m == NULL || add <= 0)
+    {
+        printf("Error: add_hab parametros introducidos");
+        return m;
+    }
+
+    int n_aux = m->n + add;
+    int **matrix_aux = malloc(n_aux * sizeof *matrix_aux);
+    
+    for (int i = 0; i < n_aux; i++)
+    {
+        matrix_aux[i] = calloc(n_aux, sizeof(int));
+    }
+
+    for (int j = 0; j < m->n; j++)
+    {
+        for (int k = 0; k < m->n; k++)
+        {
+            matrix_aux[j][k] = m->matrix[j][k];
+        }
+    }
+
+    for (int x = 0; x < m->n; x++)
+    {
+        free(m->matrix[x]);
+    }
+
+    free(m->matrix);
+    
+    m->matrix = matrix_aux;
+    m->n = n_aux;
+    
+    return m;
+}
+
+/**
  * @brief Se desconecta las conexiones pertenecientes al nodo del indice
  * 
  * @param m mapa al que actualizar
