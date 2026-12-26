@@ -30,16 +30,27 @@ map create_map(int n)
  * Solo referenciando a los ids
  * 
  * @param m mapa al que actualizar
+ * @param hab arreglo de habitaciones
  * @param from vertice donde comienza la arista
  * @param to vertice donde termina la arista
  * @return map devuelve el mapa actualizado
  */
-map add_edges(map m, int from, int to)
+map add_edges(map m, habitacion hab[], int from, int to)
 {
-    if(from < 0 || to < 0 || m == NULL || m->matrix == NULL || from >= m->n || to >= m->n) return NULL;
+    if(from < 0 || to < 0 || m == NULL || m->matrix == NULL) return NULL;
 
-    m->matrix[from][to] = 1;
-    m->matrix[to][from] = 1;
+    int index_aux_from = id_to_index(hab, from);
+    int index_aux_to = id_to_index(hab, to);
+
+    if (index_aux_from == -1 || index_aux_to == -1)
+    {
+        printf("\nadd_edges: No se encontraron los id en el arreglo de habitaciones\n");
+        return m;
+    }
+    
+
+    m->matrix[index_aux_from][index_aux_to] = 1;
+    m->matrix[index_aux_to][index_aux_from] = 1;
 
     return m;
 }
@@ -49,17 +60,17 @@ map add_edges(map m, int from, int to)
  * 
  * @param m mapa al que imprimir
  */
-void print_map(map m)
+void print_map(map m, habitacion hab[])
 {
     if (m == NULL || m->matrix == NULL) return;
     
     printf("\nMATRIZ DE ADYACENCIA DEL MAPA\n");
-    printf("   ");
+    printf("    ");
 
     //pimera fila
     for (int k = 0; k < m->n; k++)
     {
-        printf("|%d", k);
+        printf("|%d", hab[k].id);
     }
     
     printf("|");
@@ -67,10 +78,10 @@ void print_map(map m)
 
     for (int i = 0; i < m->n; i++)
     {
-        printf("|%d|", i);
+        printf("|%d|", hab[i].id);
         for (int j = 0; j < m->n; j++)
         {
-            printf(" %d", m->matrix[i][j]);       
+            printf("  %d", m->matrix[i][j]);       
         }
         printf("\n");
     }
@@ -79,12 +90,11 @@ void print_map(map m)
 /**
  * @brief Convertidor de ids a indices de la matriz del mapa
  * 
- * @param m mapa
  * @param hab arreglo de habitaciones
  * @param index indice del id que se quiere conocer
  * @return int devuelve el id
  */
-int index_to_id(map m, habitacion hab[], int index)
+int index_to_id(habitacion hab[], int index)
 {
     return hab[index].id;
 }
@@ -93,22 +103,55 @@ int index_to_id(map m, habitacion hab[], int index)
  * @brief Se desconecta las conexiones pertenecientes al nodo del indice
  * 
  * @param m mapa al que actualizar
- * @param index indice del nodo al que borrar
+ * @param hab arreglo de habitaciones
+ * @param id id del nodo que se quiere eliminar
  * @return map devuelve el mapa actualizado
  */
-map remove_hab(map m, int index)
+map remove_hab(map m, habitacion hab[], int id)
 {
-    if (m == NULL || index < 0 || index >= m->n) 
+    if (m == NULL || id < 0 || id > MAX_ROOMS) 
     {
         printf("\nError: funcion remove_hab\n");
         return m;
     }
 
+    int index_aux = id_to_index(hab, id);
+
+    if (index_aux == -1)
+    {
+        printf("\nremove_hab: No se encontraron los id en el arreglo de habitaciones\n");
+        return m;
+    }
+
     for (int i = 0; i < m->n; i++)
     {
-        m->matrix[index][i] = -1;
-        m->matrix[i][index] = -1;
+        m->matrix[index_aux][i] = -1;
+        m->matrix[i][index_aux] = -1;
     }
 
     return m;
+}
+
+/**
+ * @brief Convierte el id de las habitaciones en indice de la matriz del mapa
+ * 
+ * @param hab arreglo de habitaciones
+ * @param id id del indice que se quiere buscar
+ * @return int devuelve -1 si no se encuentra, caso contrario, devuelve el indice encontrado
+ */
+int id_to_index(habitacion hab[], int id)
+{
+    if (hab == NULL || id <= 0 || id > MAX_ROOMS)
+    {
+        printf("Error: id_to_index");
+        return -1;
+    }
+    
+    for (int i = 0; i < MAX_ROOMS; i++)
+    {
+        if (hab[i].id == id) return i;
+    }
+
+    printf("\nNo se encontró el indice\n");
+    return -1;
 }

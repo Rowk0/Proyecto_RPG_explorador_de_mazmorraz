@@ -2,7 +2,7 @@
 #define HABITACIONES_H
 
 #define MAX_NEIGHBOORS 20
-#define MAX_ROOMS 50
+#define MAX_ROOMS 99
 
 typedef struct 
 {

@@ -21,12 +21,13 @@ typedef struct graph_map *map;/** puntero a la estructura graph_map */
 //FUNCIONES DEL MAPA
 //====================
 map create_map(int n);
-map add_edges(map m, int from, int to);
-map remove_hab(map m, int index);
-int is_hab_empty();
+map add_edges(map m, habitacion hab[], int from, int to);
+map remove_hab(map m, habitacion hab[], int id);
+map conecct_neighbours();
 void map_bfs();
 void map_dfs();
-void print_map(map m);
-int index_to_id(map m, habitacion hab[], int index);
+void print_map(map m, habitacion hab[]);
+int index_to_id(habitacion hab[], int index);
+int id_to_index(habitacion hab[], int id);
 
 #endif
