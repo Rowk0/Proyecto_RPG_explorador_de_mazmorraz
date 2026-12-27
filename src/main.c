@@ -20,7 +20,10 @@ int main()
     add_edges(map, arr_habs, 35, 80);
     print_map(map, arr_habs);
     add_hab(map, 1);
-    //remove_hab(map, arr_habs, 80);
+    print_map(map, arr_habs);
+    remove_hab(map, 1);
+    print_map(map, arr_habs);
+    remove_edges(map, arr_habs, 35, 80);
     print_map(map, arr_habs);
 
     return 0;

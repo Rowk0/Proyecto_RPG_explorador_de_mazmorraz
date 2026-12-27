@@ -27,20 +27,18 @@ map create_map(int n)
 /**
  * @brief Añade las aristas desde from a to en el grafo mapa
  * 
- * Solo referenciando a los ids
- * 
  * @param m mapa al que actualizar
  * @param hab arreglo de habitaciones
- * @param from vertice donde comienza la arista
- * @param to vertice donde termina la arista
+ * @param id_from vertice donde comienza la arista
+ * @param id_to vertice donde termina la arista
  * @return map devuelve el mapa actualizado
  */
-map add_edges(map m, habitacion hab[], int from, int to)
+map add_edges(map m, habitacion hab[], int id_from, int id_to)
 {
-    if(from < 0 || to < 0 || m == NULL || m->matrix == NULL) return NULL;
+    if(id_from < 0 || id_to < 0 || m == NULL || m->matrix == NULL || hab == NULL) return NULL;
 
-    int index_aux_from = id_to_index(hab, from);
-    int index_aux_to = id_to_index(hab, to);
+    int index_aux_from = id_to_index(hab, id_from);
+    int index_aux_to = id_to_index(hab, id_to);
 
     if (index_aux_from == -1 || index_aux_to == -1)
     {
@@ -48,9 +46,36 @@ map add_edges(map m, habitacion hab[], int from, int to)
         return m;
     }
     
-
     m->matrix[index_aux_from][index_aux_to] = 1;
     m->matrix[index_aux_to][index_aux_from] = 1;
+
+    return m;
+}
+
+/**
+ * @brief Elimina las aristas desde from a to en el grafo mapa
+ * 
+ * @param m mapa al que actualizar
+ * @param hab arreglo de habitaciones
+ * @param id_from vertice donde comienza la arista
+ * @param id_to vertice donde termina la arista
+ * @return map devuelve el mapa actualizado
+ */
+map remove_edges(map m, habitacion hab[], int id_from, int id_to)
+{
+    if(id_from < 0 || id_to < 0 || m == NULL || m->matrix == NULL || hab == NULL) return NULL;
+
+    int index_aux_from = id_to_index(hab, id_from);
+    int index_aux_to = id_to_index(hab, id_to);
+
+    if (index_aux_from == -1 || index_aux_to == -1)
+    {
+        printf("\nadd_edges: No se encontraron los id en el arreglo de habitaciones\n");
+        return m;
+    }
+    
+    m->matrix[index_aux_from][index_aux_to] = 0;
+    m->matrix[index_aux_to][index_aux_from] = 0;
 
     return m;
 }
@@ -59,6 +84,7 @@ map add_edges(map m, habitacion hab[], int from, int to)
  * @brief Imprime el matriz de adyacencia del mapa
  * 
  * @param m mapa al que imprimir
+ * @param hab arreglo de habitaciones
  */
 void print_map(map m, habitacion hab[])
 {
@@ -85,18 +111,6 @@ void print_map(map m, habitacion hab[])
         }
         printf("\n");
     }
-}
-
-/**
- * @brief Convertidor de ids a indices de la matriz del mapa
- * 
- * @param hab arreglo de habitaciones
- * @param index indice del id que se quiere conocer
- * @return int devuelve el id
- */
-int index_to_id(habitacion hab[], int index)
-{
-    return hab[index].id;
 }
 
 /**
@@ -149,35 +163,50 @@ map add_hab(map m, int add)
 }
 
 /**
- * @brief Se desconecta las conexiones pertenecientes al nodo del indice
+ * @brief Se elimina una habitacion al matriz de adyacencia
+ * 
+ * Se crea una matriz auxiliar con el tamaño nuevo de habitaciones/nodos, traspasando 
+ * los nodos de la matriz de tamaño anterior y liberandola, para que finalmente el mapa
+ * sea el mismo pero con tamaño diferente.
  * 
  * @param m mapa al que actualizar
- * @param hab arreglo de habitaciones
- * @param id id del nodo que se quiere eliminar
+ * @param remove cantidad de nodos a eliminar
  * @return map devuelve el mapa actualizado
  */
-map remove_hab(map m, habitacion hab[], int id)
+map remove_hab(map m, int remove)
 {
-    if (m == NULL || id < 0 || id > MAX_ROOMS) 
+    if (m == NULL || remove<= 0)
     {
-        printf("\nError: funcion remove_hab\n");
+        printf("Error: remove_hab parametros introducidos");
         return m;
     }
 
-    int index_aux = id_to_index(hab, id);
-
-    if (index_aux == -1)
+    int n_aux = m->n - remove;
+    int **matrix_aux = malloc(n_aux * sizeof *matrix_aux);
+    
+    for (int i = 0; i < n_aux; i++)
     {
-        printf("\nremove_hab: No se encontraron los id en el arreglo de habitaciones\n");
-        return m;
+        matrix_aux[i] = calloc(n_aux, sizeof(int));
     }
 
-    for (int i = 0; i < m->n; i++)
+    for (int j = 0; j < n_aux; j++)
     {
-        m->matrix[index_aux][i] = -1;
-        m->matrix[i][index_aux] = -1;
+        for (int k = 0; k < n_aux; k++)
+        {
+            matrix_aux[j][k] = m->matrix[j][k];
+        }
     }
 
+    for (int x = 0; x < m->n; x++)
+    {
+        free(m->matrix[x]);
+    }
+
+    free(m->matrix);
+    
+    m->matrix = matrix_aux;
+    m->n = n_aux;
+    
     return m;
 }
 
@@ -203,4 +232,16 @@ int id_to_index(habitacion hab[], int id)
 
     printf("\nNo se encontró el indice\n");
     return -1;
+}
+
+/**
+ * @brief Convertidor de ids a indices de la matriz del mapa
+ * 
+ * @param hab arreglo de habitaciones
+ * @param index indice del id que se quiere conocer
+ * @return int devuelve el id
+ */
+int index_to_id(habitacion hab[], int index)
+{
+    return hab[index].id;
 }
