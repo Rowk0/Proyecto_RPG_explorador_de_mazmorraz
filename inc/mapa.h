@@ -26,7 +26,7 @@ map remove_edges(map m, habitacion hab[], int id_from, int id_to);
 map add_hab(map m, int add);
 map remove_hab(map m, int remove); 
 void print_map(map m, habitacion hab[]);
-void print_neighbours();
+void print_neighbours(map m, habitacion hab[], int id_node);
 void map_bfs();
 void map_dfs();
 int index_to_id(habitacion hab[], int index);

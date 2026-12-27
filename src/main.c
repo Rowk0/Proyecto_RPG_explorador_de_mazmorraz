@@ -13,18 +13,18 @@ int main()
     arr_habs[2].id = 60;
     arr_habs[3].id = 90;
 
-    //añadir habitacion 
-    //Destruir completamente el nodo y achicar la matriz?
-
     map = create_map(3); 
     add_edges(map, arr_habs, 35, 80);
+    add_edges(map, arr_habs, 35, 60);
     print_map(map, arr_habs);
     add_hab(map, 1);
+    add_edges(map, arr_habs, 35, 90);
     print_map(map, arr_habs);
-    remove_hab(map, 1);
-    print_map(map, arr_habs);
-    remove_edges(map, arr_habs, 35, 80);
-    print_map(map, arr_habs);
+    print_neighbours(map, arr_habs, 35);
+    //remove_hab(map, 1);
+    //print_map(map, arr_habs);
+    //remove_edges(map, arr_habs, 35, 80);
+    //print_map(map, arr_habs);
 
     return 0;
 }

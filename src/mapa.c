@@ -114,6 +114,29 @@ void print_map(map m, habitacion hab[])
 }
 
 /**
+ * @brief Imprime los nodos vecinos del nodo introducido
+ * 
+ * @param m grafo mapa del nodo
+ * @param id_node id del nodo principal a buscar sus vecinos
+ */
+void print_neighbours(map m, habitacion hab[], int id_node)
+{
+    if (m == NULL) return;
+
+    printf("\nVECINOS DE %d - ", id_node);
+
+    for (int i = 0; i < m->n; i++)
+    {
+        if (m->matrix[i][id_to_index(hab, id_node)] == 1)
+        {
+            printf("%d ", index_to_id(hab, i));
+        }
+    }
+
+    printf("\n");
+}
+
+/**
  * @brief Se añade una habitacion al matriz de adyacencia
  * 
  * Se crea una matriz auxiliar con el tamaño nuevo de habitaciones/nodos, traspasando 
