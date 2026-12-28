@@ -17,9 +17,6 @@ struct graph_map
 
 typedef struct graph_map *map;/** puntero a la estructura graph_map */
 
-//====================
-//FUNCIONES DEL MAPA
-//====================
 map create_map(int n);
 map add_edges(map m, habitacion hab[], int id_from, int id_to);
 map remove_edges(map m, habitacion hab[], int id_from, int id_to);

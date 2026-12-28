@@ -19,9 +19,6 @@ struct queue_record
 
 typedef struct queue_record *queue;
 
-//====================
-//FUNCIONES DE LA COLA
-//====================
 queue queue_create(int n);
 queue queue_enqueue(int x, queue q);
 int queue_dequeue(queue q);
