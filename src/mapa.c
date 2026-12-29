@@ -35,7 +35,11 @@ map create_map(int n)
  */
 map add_edges(map m, habitacion hab[], int id_from, int id_to)
 {
-    if(id_from < 0 || id_to < 0 || m == NULL || m->matrix == NULL || hab == NULL) return NULL;
+    if(id_from < 0 || id_to < 0 || m == NULL || m->matrix == NULL || hab == NULL)
+    {
+        printf("\nError: add_edges parametros invalidos\n");
+        return NULL;
+    } 
 
     int index_aux_from = id_to_index(hab, id_from);
     int index_aux_to = id_to_index(hab, id_to);
@@ -134,6 +138,67 @@ void print_neighbours(map m, habitacion hab[], int id_node)
     }
 
     printf("\n");
+}
+
+/**
+ * @brief 
+ * 
+ * @param m 
+ * @param hab 
+ * @param origin_id
+ */
+void map_bfs(map m, habitacion hab[], int origin_id)
+{
+    if (m == NULL || origin_id <= 0 || hab == NULL)
+    {
+        printf("Error: map_bfs parametros nulos");
+        return;
+    }
+    
+    queue bfs_queue;
+    int visited[m->n];
+    int actual_node_index = id_to_index(hab, origin_id);
+    int index;
+
+    if (actual_node_index == -1)
+    {
+        printf("\nError: map_bfs no se encotró el id en las habitaciones\n");
+        return;
+    }
+
+    bfs_queue = queue_create(m->n);
+    bfs_queue = queue_enqueue(actual_node_index, bfs_queue);
+
+    for (int i = 0; i < m->n; i++)
+    {
+        visited[i] = 0;
+    }
+    
+    visited[actual_node_index] = 1;
+
+    printf("\nBFS MAPA DESDE EL NODO %d: ", origin_id);
+
+    while (bfs_queue->size != 0)
+    {
+        index = queue_dequeue(bfs_queue);
+
+        printf("%d ", index_to_id(hab, index));
+
+        for (int i = 0; i < m->n; i++)
+        {
+            if (m->matrix[index][i] == 1 && visited[i] == 0)
+            {
+                bfs_queue = queue_enqueue(i, bfs_queue);
+                visited[i] = 1;
+            }
+        }
+    }
+
+    printf("\n");
+
+    queue_free(bfs_queue);
+
+    return;
 }
 
 /**
@@ -242,7 +307,7 @@ map remove_hab(map m, int remove)
  */
 int id_to_index(habitacion hab[], int id)
 {
-    if (hab == NULL || id <= 0 || id > MAX_ROOMS)
+    if (hab == NULL || id <= 0)
     {
         printf("Error: id_to_index");
         return -1;

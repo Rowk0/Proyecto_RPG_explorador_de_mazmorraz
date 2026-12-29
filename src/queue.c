@@ -75,6 +75,23 @@ int queue_dequeue(queue q)
 }
 
 /**
+ * @brief Libera el espacio pedido por la cola
+ * 
+ * @param q Cola a liberar
+ */
+void queue_free(queue q)
+{
+    if (q == NULL)
+    {
+        printf("\nError: queue_free parametro nulo\n");
+        return;
+    }
+
+    free(q->arr);
+    free(q);
+}
+
+/**
  * @brief Imprime la cola
  * 
  * @param q Cola a imprimir

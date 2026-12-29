@@ -23,5 +23,6 @@ queue queue_create(int n);
 queue queue_enqueue(int x, queue q);
 int queue_dequeue(queue q);
 void queue_print(queue q);
+void queue_free(queue q);
 
 #endif
