@@ -141,11 +141,12 @@ void print_neighbours(map m, habitacion hab[], int id_node)
 }
 
 /**
- * @brief 
+ * @brief Recorre el grafo por anchura desde el vertice origen e imprime
+ * los vertices a medida que los visita
  * 
- * @param m 
- * @param hab 
- * @param origin_id
+ * @param m mapa a recorrer
+ * @param hab arreglo de habitaciones
+ * @param origin_id id del nodo origen de donde parte el algoritmo
  */
 void map_bfs(map m, habitacion hab[], int origin_id)
 {
@@ -197,6 +198,64 @@ void map_bfs(map m, habitacion hab[], int origin_id)
     printf("\n");
 
     queue_free(bfs_queue);
+
+    return;
+}
+
+/**
+ * @brief Recorre el grafo por profundidad desde el vertice de origen e imprime
+ * los vertices a medida que los visita
+ * 
+ * @param m mapa a recorrer
+ * @param hab arreglo de habitaciones
+ * @param origin_id id del nodo origen de donde parte el algoritmo
+ */
+void map_dfs(map m, habitacion hab[], int origin_id)
+{
+    if (m == NULL || hab == NULL || id_to_index(hab, origin_id) >= m->n)
+    {
+        printf("\nError: map_defs parametros nulos\n");
+        return;
+    }
+
+    int actual_node_index = id_to_index(hab, origin_id);
+    int visited[m->n];
+
+    for (int i = 0; i < m->n; i++)
+    {
+        visited[i] = 0;
+    }
+
+    printf("\nDFS MAPA DESDE EL NODO %d: ", origin_id);
+
+    map_dfs_rec(m, hab, actual_node_index, visited);
+
+    return;
+}
+
+/**
+ * @brief Funcion auxiliar para la version recursiva del algoritmo DFS
+ * 
+ * Como el arreglo visited siempre se va actualizando entre llamadas
+ * sirve como caso limite
+ * 
+ * @param m mapa a recorrer
+ * @param hab arreglo de habitaciones
+ * @param index indice del nodo actual en donde se encuentra el algoritmo
+ * @param visited arreglo de nodos visitados para evitar ciclos
+ */
+void map_dfs_rec(map m, habitacion hab[], int index, int visited[])
+{ 
+    visited[index] = 1;
+    printf("%d ", hab[index].id);
+
+    for (int i = 0; i < m->n; i++)
+    {
+        if (m->matrix[index][i] == 1 && visited[i] == 0)
+        {
+            map_dfs_rec(m, hab, i, visited);
+        }    
+    }
 
     return;
 }

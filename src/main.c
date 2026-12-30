@@ -26,7 +26,8 @@ int main()
     add_edges(map, arr_habs, 60, 120);
     add_edges(map, arr_habs, 90, 150);
     print_map(map, arr_habs);
-    map_bfs(map, arr_habs, 999);
+    map_bfs(map, arr_habs, 35);
+    map_dfs(map, arr_habs, 35);
 
     return 0;
 }
