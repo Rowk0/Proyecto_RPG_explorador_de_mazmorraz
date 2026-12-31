@@ -28,7 +28,7 @@ void print_neighbours(map m, room hab[], int id_node);
 void map_bfs(map m, room hab[], int origin_id);
 void map_dfs(map m, room hab[], int origin_id);
 void map_dfs_rec(map m, room hab[], int index, int visited[]);
-void rooms_to_k_rooms();
+void rooms_to_k_hallways(map m, room hab[], int origin_id, int k);
 int index_to_id(room hab[], int index);
 int id_to_index(room hab[], int id);
 

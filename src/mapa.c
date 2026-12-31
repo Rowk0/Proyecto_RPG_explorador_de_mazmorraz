@@ -261,6 +261,69 @@ void map_dfs_rec(map m, room hab[], int index, int visited[])
 }
 
 /**
+ * @brief Imprime las id de las habitaciones que se encuentran a k pasillos
+ * de distancia del nodo origen
+ * 
+ * Es una variacion del argoritmo bfs solo que acotamos su busqueda por pasillos
+ * e intercambiamos la variable visited por dist que representa la distancia de los pasillos
+ * asignando el mismo valor + 1 entre llamadas
+ * 
+ * @param m mapa a recorrer
+ * @param hab arreglo de habitaciones
+ * @param origin_id id del nodo origen
+ * @param k distancia de pasillos 
+ */
+void rooms_to_k_hallways(map m, room hab[], int origin_id, int k)
+{
+    if (m == NULL || hab == NULL || k <= 0)
+    {
+        printf("\nError: rooms_to_k_hallways parametros nulos\n");
+        return;
+    }
+    
+    queue queue;
+    int actual_node_index = id_to_index(hab, origin_id);
+    int dist[m->n];
+    int index;
+    
+    for (int i = 0; i < m->n; i++)
+    {
+        dist[i] = -1;
+    }
+
+    queue = queue_create(m->n);
+    queue = queue_enqueue(actual_node_index, queue);
+    dist[actual_node_index] = 0;
+
+    printf("\nHABITACIONES A %d pasillos de %d: ", k, origin_id);
+
+    while (queue->size != 0) 
+    {
+        index = queue_dequeue(queue);
+
+        if (actual_node_index != index)
+        {
+            printf("%d ", hab[index].id);
+        }
+        
+        if (dist[index] == k) continue;
+
+        for (int i = 0; i < m->n; i++)
+        {
+            if (m->matrix[index][i] == 1 && dist[i] == -1)
+            {
+                dist[i] = dist[index] + 1;
+                queue = queue_enqueue(i , queue);
+            }
+        }
+    }   
+
+    queue_free(queue);
+    
+    printf("\n");
+}
+
+/**
  * @brief Se añade una habitacion al matriz de adyacencia
  * 
  * Se crea una matriz auxiliar con el tamaño nuevo de habitaciones/nodos, traspasando 

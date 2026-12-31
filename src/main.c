@@ -28,6 +28,7 @@ int main()
     print_map(map, arr_habs);
     map_bfs(map, arr_habs, 35);
     map_dfs(map, arr_habs, 35);
+    rooms_to_k_hallways(map, arr_habs, 35, 3);
 
     return 0;
 }
