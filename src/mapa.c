@@ -33,7 +33,7 @@ map create_map(int n)
  * @param id_to vertice donde termina la arista
  * @return map devuelve el mapa actualizado
  */
-map add_edges(map m, habitacion hab[], int id_from, int id_to)
+map add_edges(map m, room hab[], int id_from, int id_to)
 {
     if(id_from < 0 || id_to < 0 || m == NULL || m->matrix == NULL || hab == NULL)
     {
@@ -65,7 +65,7 @@ map add_edges(map m, habitacion hab[], int id_from, int id_to)
  * @param id_to vertice donde termina la arista
  * @return map devuelve el mapa actualizado
  */
-map remove_edges(map m, habitacion hab[], int id_from, int id_to)
+map remove_edges(map m, room hab[], int id_from, int id_to)
 {
     if(id_from < 0 || id_to < 0 || m == NULL || m->matrix == NULL || hab == NULL) return NULL;
 
@@ -90,7 +90,7 @@ map remove_edges(map m, habitacion hab[], int id_from, int id_to)
  * @param m mapa al que imprimir
  * @param hab arreglo de habitaciones
  */
-void print_map(map m, habitacion hab[])
+void print_map(map m, room hab[])
 {
     if (m == NULL || m->matrix == NULL) return;
     
@@ -123,7 +123,7 @@ void print_map(map m, habitacion hab[])
  * @param m grafo mapa del nodo
  * @param id_node id del nodo principal a buscar sus vecinos
  */
-void print_neighbours(map m, habitacion hab[], int id_node)
+void print_neighbours(map m, room hab[], int id_node)
 {
     if (m == NULL) return;
 
@@ -148,7 +148,7 @@ void print_neighbours(map m, habitacion hab[], int id_node)
  * @param hab arreglo de habitaciones
  * @param origin_id id del nodo origen de donde parte el algoritmo
  */
-void map_bfs(map m, habitacion hab[], int origin_id)
+void map_bfs(map m, room hab[], int origin_id)
 {
     if (m == NULL || origin_id <= 0 || hab == NULL)
     {
@@ -210,7 +210,7 @@ void map_bfs(map m, habitacion hab[], int origin_id)
  * @param hab arreglo de habitaciones
  * @param origin_id id del nodo origen de donde parte el algoritmo
  */
-void map_dfs(map m, habitacion hab[], int origin_id)
+void map_dfs(map m, room hab[], int origin_id)
 {
     if (m == NULL || hab == NULL || id_to_index(hab, origin_id) >= m->n)
     {
@@ -244,7 +244,7 @@ void map_dfs(map m, habitacion hab[], int origin_id)
  * @param index indice del nodo actual en donde se encuentra el algoritmo
  * @param visited arreglo de nodos visitados para evitar ciclos
  */
-void map_dfs_rec(map m, habitacion hab[], int index, int visited[])
+void map_dfs_rec(map m, room hab[], int index, int visited[])
 { 
     visited[index] = 1;
     printf("%d ", hab[index].id);
@@ -364,7 +364,7 @@ map remove_hab(map m, int remove)
  * @param id id del indice que se quiere buscar
  * @return int devuelve -1 si no se encuentra, caso contrario, devuelve el indice encontrado
  */
-int id_to_index(habitacion hab[], int id)
+int id_to_index(room hab[], int id)
 {
     if (hab == NULL || id <= 0)
     {
@@ -388,7 +388,7 @@ int id_to_index(habitacion hab[], int id)
  * @param index indice del id que se quiere conocer
  * @return int devuelve el id
  */
-int index_to_id(habitacion hab[], int index)
+int index_to_id(room hab[], int index)
 {
     return hab[index].id;
 }

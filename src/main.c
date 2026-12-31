@@ -6,7 +6,7 @@
 int main()
 {
     map map;
-    habitacion arr_habs[MAX_ROOMS]; //Guardar aquí la informacion que se saque al cargar mazmorra.txt
+    room arr_habs[MAX_ROOMS]; //Guardar aquí la informacion que se saque al cargar mazmorra.txt
 
     //habitaciones de test
     arr_habs[0].id = 35;
