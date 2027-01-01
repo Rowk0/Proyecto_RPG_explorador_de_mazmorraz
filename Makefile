@@ -1,23 +1,28 @@
+# Variables de configuracion y rutas
+
 CC=gcc
 EXEC=main.out
-GRUPO=1
-NTAR=2
+PKG=entrega
 
 SRC_DIR=src
 OBJ_DIR=obj
 SRC_FILES=$(wildcard $(SRC_DIR)/*.c)
 OBJ_FILES=$(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRC_FILES))
 INCLUDE=-I./inc/
-# LIBS= -lm
+
+# Flag de compilacion
 
 CFLAGS=-Wall -Wextra -Wpedantic -O3
-LDFLAGS= -Wall -lm
+
+# Reglas de compilacion
 
 all: folders $(OBJ_FILES)
-	$(CC) $(CFLAGS) -o build/$(EXEC) $(OBJ_FILES) $(INCLUDE) $(LIBS)
+	$(CC) $(CFLAGS) -o build/$(EXEC) $(OBJ_FILES) $(INCLUDE)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) -c -o $@ $^ $(INCLUDE)
+
+# utilitarios
 
 .PHONY: clean folders run send
 
@@ -32,4 +37,4 @@ run: all
 	@./build/$(EXEC)
 
 send:
-	tar czf $(GRUPO)-$(NTAR).tgz --transform 's,^,$(GRUPO)-$(NTAR)/,' Makefile src incs docs
+	tar czf $(PKG).tgz --transform 's,^,$(PKG)/,' Makefile src inc
