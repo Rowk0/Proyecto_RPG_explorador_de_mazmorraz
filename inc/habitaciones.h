@@ -15,7 +15,7 @@ typedef struct
     char *type;
     char *treasure;
     char *enemy;
-    char hidden;
+    char *hidden;
     int neighbor[MAX_NEIGHBOORS];
 } room;
 

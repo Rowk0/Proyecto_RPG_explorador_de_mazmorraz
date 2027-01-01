@@ -1,5 +1,20 @@
 #include "habitaciones.h"
 
+
+/**
+ * @brief Crea una habitación. Esta función no cubre las siguientes válidaciones:
+ * Iniciales duplicadas
+ * ID duplicados
+ * 
+ * @param id 
+ * @param name 
+ * @param desc 
+ * @param type 
+ * @param treasure 
+ * @param hidden 
+ * @param enemy 
+ * @return room* 
+ */
 room* create_room(int id, char *name, char* desc, char* type, char* treasure, char* hidden, char* enemy){
     room *new;
 
@@ -16,7 +31,8 @@ room* create_room(int id, char *name, char* desc, char* type, char* treasure, ch
     }
 
     if (name[0] == '\0' || desc[0] == '\0' ||
-        treasure[0] == '\0' || enemy[0] == '\0') {
+        treasure[0] == '\0' || enemy[0] == '\0'||
+        hidden[0] == '\0') {
         printf("Error: Hay un campo vacío\n");
         return NULL;
     }
@@ -36,6 +52,10 @@ room* create_room(int id, char *name, char* desc, char* type, char* treasure, ch
         return NULL;
     }
 
+    if(strcmp(hidden, "S") != 0 && strcmp(hidden, "N") != 0){
+        printf("Error: Parámetros de habitación secreta inválidos\n");
+    }
+
     new = calloc(1, sizeof(room));
     if(new == NULL){
         printf("Error: No se pudo asignar memoria a la habitación\n");
@@ -43,7 +63,7 @@ room* create_room(int id, char *name, char* desc, char* type, char* treasure, ch
     }
 
     new->id = id;
-    //falta hidden
+    new->hidden = copy_text(hidden);
     new->name = copy_text(name);
     new->desc = copy_text(desc);
     new->type = copy_text(type);
@@ -57,6 +77,8 @@ room* create_room(int id, char *name, char* desc, char* type, char* treasure, ch
         return NULL;
     }
 
+
+    /*FALTA HABITACIONES VECINAS*/
     return new;    
 }
     
@@ -94,6 +116,7 @@ void free_room(room *r){
     free(r->desc);
     free(r->type);
     free(r->treasure);
+    free(r->hidden);
     free(r);
 
     return;
@@ -115,3 +138,8 @@ char *copy_text(char *text)
     return copy;
 }
  
+void print_room(room* r){
+    printf("%d|%s|%s|%s|%s|%s|%s",r->id,r->name,r->desc,r->type,r->treasure,r->enemy,r->hidden);
+    return;
+}
+

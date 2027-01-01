@@ -6,7 +6,7 @@
 - Insertar, busvar, eliminar y recorrer al ABB.
 - Leer el archivo del mapa y válidar errores.
 
-### Franco 2: grafo
+### Franco: grafo
 
 - Agregar y eliminar habitaciones y pasillos, y consultar vecinas.
 - Implementar la cola.
